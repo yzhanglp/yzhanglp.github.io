@@ -46,7 +46,7 @@ margin-left: 0px;
 <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html">Gerard Pons-Moll</a>,
 <a href="https://tolgabirdal.github.io/">Tolga Birdal</a> <br>
 <a href="https://arxiv.org/abs/2607.02148">[Paper]</a>
-<a href="https://circle-group.github.io/research/SaMoR/">[Project Page]</a> <br>
+<a href="https://circle-group.github.io/research/SaMoR/">[Project Page]</a> <a href="https://github.com/yzhanglp/SAMoR">[Code]</a> <br>
 </font>
 </div>
 </div>
