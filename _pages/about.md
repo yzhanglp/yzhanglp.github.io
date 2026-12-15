@@ -1,11 +1,6 @@
 ---
-permalink: /
-title: "About me"
-excerpt: "About me"
-author_profile: true
-redirect_from: 
-  - /about/
-  - /about.html
+# Superseded by the homepage in index.html.
+published: false
 ---
 
 Hi! I am a second year PhD student at the Department of Computing, [Imperial College London](https://www.imperial.ac.uk/). 

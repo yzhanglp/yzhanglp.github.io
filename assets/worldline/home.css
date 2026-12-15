@@ -1,0 +1,1321 @@
+html {
+  background: #f1ede6;
+}
+html:has([data-page="night"]) {
+  background: #091418;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+}
+#yuhao-worldlines {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+button,
+a {
+  cursor: pointer;
+}
+button svg,
+a svg {
+  flex-shrink: 0;
+}
+#yuhao-worldlines .demo canvas {
+  vertical-align: middle;
+}
+#yuhao-worldlines .demo .roster canvas {
+  display: block;
+}
+#yuhao-worldlines .demo {
+  isolation: isolate;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+#yuhao-worldlines {
+  --paper: light-dark(#faf8f2, #171d20);
+  --ink: light-dark(#242626, #f5f0e7);
+  --dim: light-dark(#595c5c, #b5bbb9);
+  --muteline: light-dark(#dad7cf, #364144);
+  --glow: #ff9852;
+  --rust: light-dark(#9a421d, #ffae77);
+  --cream: #fff9ef;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --serif: Georgia, "Times New Roman", serif;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    15px/1.48 "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+#yuhao-worldlines * {
+  box-sizing: border-box;
+}
+#yuhao-worldlines [hidden] {
+  display: none !important;
+}
+#yuhao-worldlines :is(h1, h2, p) {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: inherit;
+}
+#yuhao-worldlines a {
+  color: inherit;
+  text-decoration: none;
+}
+#yuhao-worldlines a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#yuhao-worldlines button {
+  font: inherit;
+  line-height: inherit;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+#yuhao-worldlines .sr {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+#yuhao-worldlines .studio {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #101e25;
+  color: var(--cream);
+  height: 47.78cqw;
+}
+#yuhao-worldlines .scenery {
+  position: absolute;
+  inset: auto auto 0 -8.2%;
+  width: 112%;
+  aspect-ratio: 1920/819;
+}
+#yuhao-worldlines .painting {
+  position: absolute;
+  inset: 0;
+  background: url(studio.avif) center/100% 100% no-repeat;
+  transition: filter 0.8s;
+}
+#yuhao-worldlines .studio:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 15, 20, 0.59), transparent 21%),
+    linear-gradient(90deg, #0b151eda 0%, #0a151fb5 31%, #0c171f7a 43%, transparent 61%);
+}
+#yuhao-worldlines .topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(18px, 2.9cqw, 34px);
+  padding: 1.65cqw 5cqw 0 5.6cqw;
+  font-size: clamp(13px, 1.46cqw, 16px);
+  text-shadow:
+    0 1px 6px #00101f,
+    0 0 14px #0c151f;
+}
+#yuhao-worldlines .topbar button,
+#yuhao-worldlines .topbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  text-shadow: inherit;
+  white-space: nowrap;
+}
+#yuhao-worldlines .run {
+  position: absolute;
+  right: 1.4%;
+  bottom: 6%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fff7;
+  width: 34px;
+  height: 34px;
+  background: #0c1c269e;
+}
+#yuhao-worldlines .run:hover {
+  background: #0c1c26e0;
+}
+#yuhao-worldlines .topbar a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: #ffbc82;
+  text-underline-offset: 0.46em;
+}
+#yuhao-worldlines .topbar button:hover {
+  color: #ffddba;
+}
+#yuhao-worldlines .topbar a {
+  gap: 0.24em;
+}
+#yuhao-worldlines .topbar .gate {
+  color: #ffdab0;
+  gap: 0.58em;
+}
+#yuhao-worldlines .gate:before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+#yuhao-worldlines .gate[aria-pressed="true"]:before {
+  background: #ffac67;
+  box-shadow: 0 0 9px #ff9946;
+}
+#yuhao-worldlines .intro {
+  position: absolute;
+  z-index: 1;
+  left: 5.6cqw;
+  width: 45cqw;
+  top: 54%;
+  transform: translateY(-50%);
+  text-shadow: 0 2px 10px #0711198a;
+}
+#yuhao-worldlines .byline {
+  color: #ffcf9e;
+  font-size: clamp(12px, 1.48cqw, 17px);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+#yuhao-worldlines .byline span {
+  margin-inline: 0.23em;
+}
+#yuhao-worldlines h1 {
+  font: normal 7.08cqw/1 var(--serif);
+  letter-spacing: -0.046em;
+  margin: 0.75cqw 0 1.65cqw -0.04em;
+  white-space: nowrap;
+}
+#yuhao-worldlines h1 em {
+  font: italic 1em var(--serif);
+  letter-spacing: -0.05em;
+}
+#yuhao-worldlines .intro p {
+  font-size: clamp(14px, 1.82cqw, 21px);
+  line-height: 1.45;
+  width: 93%;
+  text-wrap: balance;
+  color: #faf6ef;
+}
+#yuhao-worldlines .greeting {
+  color: #ffd9ad;
+  font: italic clamp(15px, 2.08cqw, 24px) / 1.3 var(--serif);
+  margin-top: 0.46em;
+  letter-spacing: -0.018em;
+}
+#yuhao-worldlines .elsewhere {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(10px, 1.93cqw, 27px);
+  margin-top: 2.35cqw;
+  font-size: clamp(12px, 1.42cqw, 16px);
+}
+#yuhao-worldlines .elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 36px;
+}
+#yuhao-worldlines .elsewhere a:hover {
+  color: #ffcf9e;
+}
+#yuhao-worldlines .elsewhere svg {
+  width: 1.24em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+#yuhao-worldlines .tube-screen {
+  position: absolute;
+  left: 62.48%;
+  width: 20.22%;
+  top: 28.3%;
+  height: 36.2%;
+  overflow: hidden;
+  border-radius: 15% / 13%;
+  background: radial-gradient(ellipse, #2d6d6738, #0a182010 75%);
+  display: grid;
+  place-items: center;
+}
+#yuhao-worldlines .tube-screen:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#7defdb15 1px, transparent 1px), linear-gradient(90deg, #7defdb15 1px, transparent 1px);
+  background-size: 10% 13%;
+  mask-image: radial-gradient(ellipse, #000, transparent 83%);
+}
+#yuhao-worldlines .tube-screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, #060e1330 2px 3px);
+  pointer-events: none;
+}
+#yuhao-worldlines .tube-screen {
+  z-index: 2;
+}
+#yuhao-worldlines :is(.phosphor, .bloom) {
+  position: absolute;
+  height: 91%;
+  width: auto;
+  top: 45.5%;
+  transform: translateY(-50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+#yuhao-worldlines .tube-screen .bloom {
+  filter: blur(3px);
+  opacity: 0.85;
+}
+#yuhao-worldlines .frozen {
+  position: absolute;
+  right: 8%;
+  bottom: 5%;
+  color: #adf7e2;
+  font: 500 clamp(8px, 0.96cqw, 11px) / 1 var(--mono);
+  letter-spacing: 0.03em;
+}
+#yuhao-worldlines .tube-screen[aria-pressed="false"]:hover .frozen:before {
+  content: "Ⅱ";
+}
+#yuhao-worldlines .readout {
+  position: absolute;
+  bottom: 5%;
+  color: #9ee6d5;
+  font: 500 clamp(9px, 1.06cqw, 12px) / 1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 8px #72ffe299;
+}
+#yuhao-worldlines .glints {
+  position: absolute;
+  inset: 10% 5% 3% 38%;
+  pointer-events: none;
+}
+#yuhao-worldlines .glints i {
+  position: absolute;
+  background: #ffe6a7;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #ffa02c;
+  animation: wl-dust 8s ease-in-out infinite both;
+  opacity: 0;
+}
+@keyframes wl-dust {
+  0% {
+    opacity: 0;
+    transform: translate(6px, 12px);
+  }
+  45% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-12px, -26px);
+  }
+}
+#yuhao-worldlines .meter {
+  position: absolute;
+  left: 72.5%;
+  bottom: 8.6%;
+  transform: translateX(-50%);
+  width: 30.2%;
+  z-index: 3;
+  display: block;
+  filter: drop-shadow(0 4px 4px #180e0dd6);
+}
+#yuhao-worldlines .meter:before {
+  content: "";
+  position: absolute;
+  inset: 5% 3% 0;
+  background: radial-gradient(ellipse, #ff6f1e70, #ff7a2800 70%);
+  mix-blend-mode: screen;
+}
+#yuhao-worldlines .meter:after {
+  content: "";
+  position: absolute;
+  inset: 90% -3% -6%;
+  background: #321907b0;
+  box-shadow: 0 2px 6px #2e1106;
+  filter: blur(3px);
+  border-radius: 50%;
+  z-index: -1;
+}
+#yuhao-worldlines .bulbs {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  position: relative;
+  z-index: 2;
+}
+#yuhao-worldlines .bulb {
+  width: 13.25%;
+  aspect-ratio: 0.628;
+  display: block;
+  position: relative;
+  border: 1px solid #e8a968bd;
+  border-bottom: 0;
+  border-radius: 47% 47% 10% 10% / 28% 28% 13% 13%;
+  background:
+    linear-gradient(102deg, #f4c69680, #25170ca8 16%, #753d20a1 42%, #211a14c9 79%, #7a573dce),
+    radial-gradient(ellipse at 46% 55%, #c6511b, #1d1211 70%);
+  box-shadow:
+    inset 1px 1px 2px #ffdfbb9e,
+    inset -2px -3px 3px #271710,
+    1px 1px 1px #2b180b;
+  overflow: hidden;
+}
+#yuhao-worldlines .bulb:first-child {
+  margin-right: 4%;
+}
+#yuhao-worldlines .bulb:before {
+  content: "";
+  position: absolute;
+  inset: 3% 5% 8%;
+  background:
+    repeating-linear-gradient(55deg, transparent 0 3px, #edbb6526 3px 4px),
+    repeating-linear-gradient(-55deg, transparent 0 3px, #edbb6522 3px 4px);
+  border-radius: 40%;
+  box-shadow: inset 2px 2px 2px #ffe5c444;
+}
+#yuhao-worldlines .bulb:after {
+  content: "";
+  position: absolute;
+  inset: 85% 0 0;
+  background: linear-gradient(#180d0b 0%, #6f4230 17%, #301c16 37%, #1b1919 62%, #644835 82%, #282324 86%);
+  border-radius: 10%;
+}
+#yuhao-worldlines .bulb svg {
+  position: absolute;
+  width: 76%;
+  height: 73%;
+  top: 11%;
+  left: 12%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#yuhao-worldlines .bulb svg path:first-child {
+  stroke: #ee8b5633;
+  stroke-width: 1.2px;
+}
+#yuhao-worldlines .bulb svg path:last-child {
+  stroke: #ffe6a6;
+  stroke-width: 2.25px;
+  filter: drop-shadow(0 0 1px #ff8d16) drop-shadow(0 0 3px #ff570a) drop-shadow(0 0 5px #ff570a);
+}
+#yuhao-worldlines .dot {
+  position: absolute;
+  left: 13.47%;
+  bottom: 21%;
+  width: 2.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1b4;
+  box-shadow:
+    0 0 3px 1px #ff8d34,
+    0 0 9px 3px #ff5306;
+}
+#yuhao-worldlines .plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  background: linear-gradient(90deg, #2a251e, #483a30 18%, #292a29 54%, #312d27 90%, #1c1b1b);
+  color: #ffe6c3;
+  font: 500 clamp(11px, 1.27cqw, 15px) / 1.2 var(--mono);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  position: relative;
+  border: 1px solid #1d170f;
+  border-top: 2px solid #b8875d;
+  border-radius: 3px;
+  box-shadow:
+    0 2px #110e0c,
+    inset 0 1px #ffe2aa38,
+    inset 0 -2px #100e0d6e;
+  padding: 0.56em 4%;
+  white-space: nowrap;
+}
+#yuhao-worldlines .plate i {
+  display: block;
+  border-radius: 50%;
+  width: 0.62em;
+  height: 0.62em;
+  background: linear-gradient(135deg, #b49776 45%, #241a13 46% 57%, #ac8563 58%);
+  box-shadow: 0 1px 2px #080604;
+}
+#yuhao-worldlines .plate i:first-child {
+  margin-right: auto;
+}
+#yuhao-worldlines .plate i:last-child {
+  margin-left: auto;
+}
+#yuhao-worldlines .meter:hover .plate {
+  color: #ffba76;
+  border-top-color: #ffcd81;
+}
+#yuhao-worldlines .meter:active {
+  margin-bottom: -2px;
+}
+#yuhao-worldlines #wl-bio {
+  display: grid;
+  grid-template-columns: 17.6% 1fr;
+  align-items: start;
+  gap: 4cqw;
+  margin: 0 5.6%;
+  padding: clamp(28px, 3.8cqw, 44px) 0 clamp(22px, 3.3cqw, 38px);
+  border-bottom: 1px solid var(--muteline);
+  font-size: clamp(16px, 1.57cqw, 17px);
+  line-height: 1.56;
+  scroll-margin-top: 10px;
+}
+#yuhao-worldlines #wl-bio img {
+  width: 100%;
+  height: auto;
+  margin-top: 5px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 5px solid #fffaf0;
+  outline: 1px solid #61472524;
+  box-shadow: 0 4px 12px #25160021;
+  transform: rotate(-2deg);
+}
+#yuhao-worldlines[data-page="night"] .photo,
+#yuhao-worldlines:not([data-page="night"]) .sketch {
+  display: none;
+}
+#yuhao-worldlines #wl-bio .sketch {
+  object-fit: contain;
+  background: #fffdfc;
+  border-color: #fffdfc;
+  transform: rotate(2deg);
+}
+#yuhao-worldlines #wl-bio h2 {
+  font-size: clamp(26px, 3.06cqw, 34px);
+  margin: -0.1em 0 0.37em;
+}
+#yuhao-worldlines .bio-copy p + p {
+  margin-top: 0.78em;
+}
+#yuhao-worldlines .bio-copy a {
+  color: var(--rust);
+}
+#yuhao-worldlines #wl-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.6cqw;
+  padding: 3.3cqw 0 4.5cqw;
+}
+#yuhao-worldlines #wl-projects article {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  border: 0;
+  padding: 0;
+}
+#yuhao-worldlines .cover {
+  position: relative;
+  display: block;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #866b4f25;
+}
+#yuhao-worldlines .cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1400/731;
+}
+#yuhao-worldlines #wl-projects .venue {
+  display: flex;
+  gap: 0.8em;
+  margin-top: 1.15em;
+}
+#yuhao-worldlines #wl-projects time {
+  color: var(--dim);
+  letter-spacing: 0;
+}
+#yuhao-worldlines #wl-projects h2 {
+  font: normal clamp(20px, 2.48cqw, 27px) / 1.18 var(--serif);
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+  margin: 0.26em 0 0.56em;
+}
+#yuhao-worldlines #wl-projects .resources {
+  margin-top: auto;
+}
+#yuhao-worldlines #wl-projects h2 a:hover {
+  color: var(--rust);
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #yuhao-worldlines .cover img {
+    transition: transform 0.35s;
+  }
+  #yuhao-worldlines .cover:hover img {
+    transform: scale(1.018);
+  }
+}
+#yuhao-worldlines .paper {
+  padding: 0 5.6%;
+  background: var(--paper);
+}
+#yuhao-worldlines .chapters {
+  display: flex;
+  align-items: center;
+  gap: 4.5cqw;
+  border-bottom: 1px solid var(--muteline);
+}
+#yuhao-worldlines .chapters a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  font-size: clamp(15px, 1.85cqw, 21px);
+  white-space: nowrap;
+  color: var(--dim);
+  padding: clamp(15px, 2.1cqw, 24px) 0;
+}
+#yuhao-worldlines .chapters a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+#yuhao-worldlines .chapters a[aria-current]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  display: block;
+  height: 3px;
+  background: #e67a3f;
+}
+#yuhao-worldlines .chapters a:hover {
+  color: var(--rust);
+  text-decoration: none;
+}
+#yuhao-worldlines article {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  gap: 4.2cqw;
+  align-items: center;
+  padding: clamp(23px, 3.4cqw, 38px) 0;
+  border-bottom: 1px solid var(--muteline);
+}
+#yuhao-worldlines .venue,
+#yuhao-worldlines .speaker {
+  font: 500 clamp(11px, 1.26cqw, 14px) / 1.45 var(--mono);
+  color: var(--rust);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+#yuhao-worldlines h2 {
+  font: 400 clamp(28px, 3.65cqw, 39px) / 1.16 var(--serif);
+  letter-spacing: -0.034em;
+  margin: 0.18em 0 0.16em;
+}
+#yuhao-worldlines .worktitle {
+  font-size: clamp(15px, 1.74cqw, 19px);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+#yuhao-worldlines .authors {
+  font-size: clamp(13px, 1.49cqw, 16px);
+  margin-top: 0.65em;
+  line-height: 1.45;
+  color: var(--dim);
+}
+#yuhao-worldlines .authors strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+#yuhao-worldlines .authors sup {
+  font-size: 0.8em;
+  vertical-align: top;
+}
+#yuhao-worldlines .resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 1.48em;
+  color: var(--rust);
+  margin-top: 1em;
+  font-size: clamp(13px, 1.47cqw, 16px);
+  font-weight: 500;
+}
+#yuhao-worldlines .credit {
+  font-size: 13px;
+  padding: 16px 0 24px;
+  color: var(--dim);
+}
+#yuhao-worldlines .demo {
+  color: #313733;
+  background: #fffefa;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #987f571f;
+  border-radius: 5px;
+}
+#yuhao-worldlines .compare {
+  display: flex;
+  position: relative;
+  align-items: center;
+  aspect-ratio: 1086/530;
+}
+#yuhao-worldlines :is(.expand-pair, .expand-rig) {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #704027;
+  background: #fffefad9;
+  border-radius: 50%;
+}
+#yuhao-worldlines :is(.expand-pair, .expand-rig):hover {
+  color: #994315;
+  background: #f2e9dc;
+}
+#yuhao-worldlines .sam-paper.wide {
+  grid-template-columns: 100%;
+  gap: 22px;
+}
+#yuhao-worldlines .sam-paper.wide .demo {
+  width: 100%;
+  max-width: none;
+}
+#yuhao-worldlines .am-paper.wide {
+  grid-template-columns: 100%;
+  gap: 22px;
+}
+#yuhao-worldlines .am-paper.wide .demo {
+  width: 100%;
+  max-width: none;
+}
+#yuhao-worldlines .sam-paper.wide .roster canvas {
+  max-width: 68px;
+}
+#yuhao-worldlines .sam-paper.wide .roster button {
+  font-size: 13px;
+  padding-bottom: 8px;
+}
+#yuhao-worldlines .compare > span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #96653f;
+  font: 22px/1 var(--serif);
+  pointer-events: none;
+}
+#yuhao-worldlines .pair {
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+#yuhao-worldlines .roster {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: #f3f0e9;
+  color: #535047;
+  border-top: 1px solid #eae3d9;
+}
+#yuhao-worldlines .roster button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 1px;
+  padding: 2px 0 6px;
+  min-height: 46px;
+  font:
+    500 11px/1.1 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+#yuhao-worldlines .roster button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px #d16830;
+  color: #843911;
+  background: #ffead8;
+}
+#yuhao-worldlines .roster canvas {
+  width: 86%;
+  max-width: 47px;
+  aspect-ratio: 6/5;
+  mix-blend-mode: multiply;
+  transition: transform 0.18s ease;
+}
+#yuhao-worldlines .roster button:is(:hover, :focus-visible) canvas {
+  transform: translateY(-3px) scale(1.08);
+}
+#yuhao-worldlines .roster button:focus-visible {
+  outline-offset: -2px;
+}
+#yuhao-worldlines .roster button:hover {
+  color: #843911;
+  background: #f9e4d6;
+}
+#yuhao-worldlines .foxview {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  aspect-ratio: 20/9;
+  overflow: hidden;
+}
+#yuhao-worldlines .ensemble {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+#yuhao-worldlines .cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 45%;
+  width: 1.5px;
+  background: #d36f37;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#yuhao-worldlines .cut span {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  color: #fffaf3;
+  background: #a64c1c;
+  box-shadow: 0 0 0 1.5px #fffc;
+}
+#yuhao-worldlines .wipe {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0.001;
+  cursor: ew-resize;
+  margin: 0;
+  touch-action: pan-y;
+}
+#yuhao-worldlines .wipe::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 38px;
+}
+#yuhao-worldlines :is(.foxview, .compare):has(:focus-visible) {
+  outline: 2px solid #228276;
+  outline-offset: -3px;
+}
+#yuhao-worldlines .montage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+}
+#yuhao-worldlines .captions {
+  display: grid;
+  grid-template-columns: 1fr 0 1fr;
+  align-items: center;
+  justify-items: center;
+  min-height: 33px;
+  background: #eeeae0;
+  font-size: 12px;
+  color: #4b4942;
+}
+#yuhao-worldlines .captions span:nth-child(2) {
+  color: #96653f;
+  font: 18px var(--serif);
+}
+#yuhao-worldlines[data-page="night"] .painting {
+  filter: brightness(0.53) contrast(1.1) saturate(0.85) hue-rotate(308deg);
+}
+#yuhao-worldlines[data-page="night"] {
+  --ink: #faf0de;
+  --dim: #b7c9cb;
+  --muteline: #455054;
+  --rust: #ffc48b;
+  --paper: #15222a;
+}
+#yuhao-worldlines #wl-night {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 6cqw;
+  padding: 3.2cqw 0 3.7cqw;
+  font-size: clamp(16px, 1.57cqw, 17px);
+  line-height: 1.56;
+  border-bottom: 1px solid var(--muteline);
+}
+#yuhao-worldlines[data-page="night"] .captions {
+  background: #23343f;
+  color: var(--ink);
+}
+#yuhao-worldlines[data-page="night"] .captions span:nth-child(2) {
+  color: var(--rust);
+}
+#yuhao-worldlines :is(#wl-night, .bio-copy) p {
+  text-wrap: pretty;
+}
+#yuhao-worldlines .off-duty :is(em, span) {
+  white-space: nowrap;
+}
+#yuhao-worldlines .off-duty p {
+  margin-top: 0.82em;
+}
+#yuhao-worldlines .off-duty em {
+  color: var(--rust);
+}
+#yuhao-worldlines .off-duty h2 {
+  font-size: clamp(23px, 3cqw, 33px);
+  margin: 0;
+}
+#yuhao-worldlines .favourites {
+  border-left: 1px solid var(--muteline);
+  padding-left: 4.2cqw;
+  margin: 0;
+  align-self: center;
+}
+#yuhao-worldlines .favourites dt {
+  font: clamp(11px, 1.2cqw, 14px) / 1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+}
+#yuhao-worldlines .favourites dd {
+  font: clamp(17px, 2.1cqw, 23px) / 1.45 var(--serif);
+  margin: 0;
+}
+#yuhao-worldlines .favourites dd + dt {
+  margin-top: 1.1em;
+}
+#yuhao-worldlines .topbar .portal {
+  margin-right: auto;
+  gap: 0.44em;
+  color: #ffe2bd;
+}
+#yuhao-worldlines:not([data-page="night"]) :is(.receiver, .subtitle, .tv-chat),
+#yuhao-worldlines[data-page="night"] :is(.greeting, .intro p, .phosphor, .bloom, .readout, .frozen) {
+  display: none;
+}
+#yuhao-worldlines .receiver {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(#8afae916 0 1px, transparent 1px 12%),
+    repeating-linear-gradient(90deg, #8afae916 0 1px, transparent 1px 9%),
+    radial-gradient(ellipse, #296263, #051c26);
+}
+#yuhao-worldlines .tv-replay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#yuhao-worldlines .receiver:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 1.35cqw 0.25cqw #03171ca6;
+  border-radius: 14%;
+}
+#yuhao-worldlines[data-page="night"] .tube-screen:after {
+  mask-image: radial-gradient(ellipse at 50% 36%, transparent 36%, #000 86%);
+  opacity: 0.3;
+}
+#yuhao-worldlines .tv-chat {
+  container-type: inline-size;
+  position: absolute;
+  inset: 78% 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  white-space: nowrap;
+  color: #fffaf3;
+  background: linear-gradient(0deg, #080b12fa, #0a0d16d4);
+  pointer-events: none;
+}
+#yuhao-worldlines .tv-chat:before {
+  content: "";
+  position: absolute;
+  inset: -78% 0 100%;
+  background: linear-gradient(transparent, #0a0d16d4);
+}
+#yuhao-worldlines .tv-chat:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ed6c78 8%, #ff9291 30%, #f7c2b664 55%, transparent 97%);
+}
+#yuhao-worldlines .tv-name {
+  position: absolute;
+  bottom: 100%;
+  left: 6%;
+  padding: 0.14em 1.06em 0.16em 0.6em;
+  background: linear-gradient(108deg, #a42640, #70192eeb);
+  clip-path: polygon(0 0, calc(100% - 0.65em) 0, 100% 100%, 0 100%);
+  font:
+    600 clamp(8.5px, 4.65cqw, 13px) / 1 Arial,
+    sans-serif;
+  letter-spacing: 0.045em;
+  text-shadow: 0 1px 2px #52101a;
+}
+#yuhao-worldlines .tv-hello {
+  margin: 0 0 0.6% 8%;
+  font:
+    400 clamp(10px, 5.86cqw, 16px) / 1.16 Arial,
+    sans-serif;
+  text-shadow: 0 1px 2px #000;
+  white-space: pre;
+}
+#yuhao-worldlines .tv-hello.long {
+  font-size: clamp(9.25px, 5.38cqw, 15px);
+  letter-spacing: -0.012em;
+}
+#yuhao-worldlines .tv-next {
+  position: absolute;
+  right: 5.4%;
+  width: 6.1%;
+  height: auto;
+  color: #ff9d9e;
+}
+#yuhao-worldlines .tube-screen:hover .tv-next {
+  color: #fff;
+}
+@container (max-width:161px) {
+  #yuhao-worldlines .tv-hello {
+    margin-left: 7%;
+    letter-spacing: -0.02em;
+  }
+  #yuhao-worldlines .tv-hello.long {
+    letter-spacing: -0.02em;
+  }
+  #yuhao-worldlines .tv-next {
+    right: 4%;
+    width: 5.7%;
+  }
+}
+#yuhao-worldlines .subtitle {
+  border-left: 2px solid #82dfd5;
+  padding-left: 0.72em;
+  font: clamp(18px, 2.65cqw, 31px) / 1.27 var(--serif);
+  color: #fff5df;
+}
+#yuhao-worldlines .subtitle div {
+  width: fit-content;
+}
+#yuhao-worldlines .line2 {
+  font-style: italic;
+  color: #ffd4a5;
+  padding-left: 0.42em;
+}
+#yuhao-worldlines[data-page="night"] .plate {
+  letter-spacing: 0.16em;
+  color: #ffe9bc;
+  border-top-color: #ffe5ae;
+  text-shadow: 0 0 8px #ff905f;
+}
+#yuhao-worldlines[data-page="night"] .plate svg {
+  transform: rotate(180deg);
+}
+#yuhao-worldlines[data-page="night"] .studio:after {
+  background: linear-gradient(90deg, #081621eb 0%, #0c142184 40%, transparent 66%);
+}
+@container (max-width:759px) {
+  #yuhao-worldlines #wl-night {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 26px 0 33px;
+  }
+  #yuhao-worldlines .favourites {
+    padding-left: 19px;
+  }
+}
+#yuhao-worldlines[data-paused="true"] .studio * {
+  animation-play-state: paused;
+}
+@container (min-width:640px) and (max-width:800px) {
+  #yuhao-worldlines article {
+    grid-template-columns: 45% minmax(0, 1fr);
+    gap: 3cqw;
+  }
+  #yuhao-worldlines .studio {
+    height: 53.33cqw;
+  }
+  #yuhao-worldlines .scenery {
+    width: 125%;
+    left: -17%;
+  }
+  #yuhao-worldlines .intro {
+    top: 55%;
+  }
+  #yuhao-worldlines .topbar {
+    padding-top: 1.35cqw;
+  }
+  #yuhao-worldlines .intro p {
+    width: 96%;
+  }
+  #yuhao-worldlines .elsewhere {
+    margin-top: 1.7cqw;
+  }
+}
+@container (max-width:639px) {
+  #yuhao-worldlines :is(.expand-pair, .expand-rig) {
+    display: none;
+  }
+  #yuhao-worldlines #wl-bio {
+    display: block;
+    padding-top: 24px;
+  }
+  #yuhao-worldlines #wl-bio img {
+    float: right;
+    width: clamp(78px, 22cqw, 110px);
+    margin: 0 0 10px 18px;
+    border-width: 3px;
+  }
+  #yuhao-worldlines #wl-projects {
+    grid-template-columns: 100%;
+    padding: 24px 0;
+    gap: 32px;
+  }
+  #yuhao-worldlines .am-paper.wide .entry {
+    grid-row: 1;
+  }
+  #yuhao-worldlines .sam-paper.wide .roster button {
+    font-size: 11px;
+  }
+  #yuhao-worldlines .studio {
+    height: auto;
+    padding-bottom: 74cqw;
+  }
+  #yuhao-worldlines .studio:after {
+    background: linear-gradient(to top, transparent 60cqw, #0b1921b8 77cqw, #0b1921 91cqw);
+  }
+  #yuhao-worldlines .scenery {
+    width: 211%;
+    left: -103%;
+  }
+  #yuhao-worldlines .topbar {
+    padding: 13px 5.7% 0;
+    gap: 5cqw;
+  }
+  #yuhao-worldlines .intro {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    padding: 23px 6% 2px;
+    transform: none;
+  }
+  #yuhao-worldlines h1 {
+    font-size: clamp(39px, 12.2cqw, 65px);
+    margin: 7px 0 10px;
+  }
+  #yuhao-worldlines .greeting {
+    font-size: clamp(15px, 4.45cqw, 21px);
+  }
+  #yuhao-worldlines .intro p {
+    font-size: clamp(14px, 3.9cqw, 18px);
+    width: 100%;
+    max-width: 28em;
+  }
+  #yuhao-worldlines .elsewhere {
+    gap: 0 4cqw;
+    margin-top: 10px;
+    font-size: clamp(12px, 3.2cqw, 15px);
+  }
+  #yuhao-worldlines .byline {
+    font-size: clamp(12px, 3.25cqw, 16px);
+  }
+  #yuhao-worldlines .readout {
+    font-size: clamp(9px, 2.4cqw, 12px);
+  }
+  #yuhao-worldlines .meter {
+    width: 33%;
+    bottom: 6%;
+  }
+  #yuhao-worldlines .plate {
+    font-size: clamp(11px, 2.8cqw, 15px);
+  }
+  #yuhao-worldlines article {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  #yuhao-worldlines .entry {
+    grid-row: 1;
+  }
+  #yuhao-worldlines .chapters {
+    gap: 7cqw;
+  }
+  #yuhao-worldlines .chapters a {
+    font-size: clamp(15px, 4cqw, 18px);
+    padding: 16px 0;
+  }
+  #yuhao-worldlines .run {
+    bottom: 36cqw;
+    right: 3.5%;
+  }
+  #yuhao-worldlines .worktitle {
+    font-size: 16px;
+  }
+  #yuhao-worldlines .resources {
+    gap: 8px 1.25em;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  #yuhao-worldlines .demo {
+    width: 100%;
+    max-width: 405px;
+    justify-self: center;
+  }
+}
+@container (max-width:639px) {
+  #yuhao-worldlines .topbar {
+    gap: 3.6cqw;
+  }
+  #yuhao-worldlines[data-page="night"] .studio {
+    --scene: clamp(211cqw, 151cqw + 312px, 255cqw);
+    padding-bottom: calc(var(--scene) * 0.351);
+  }
+  #yuhao-worldlines[data-page="night"] .scenery {
+    width: var(--scene);
+    left: calc(50% - var(--scene) * 0.7259);
+  }
+  #yuhao-worldlines[data-page="night"] .studio:after {
+    background: linear-gradient(
+      to top,
+      transparent calc(var(--scene) * 0.285),
+      #0b1921dc calc(var(--scene) * 0.356),
+      #0b1921 calc(var(--scene) * 0.426)
+    );
+  }
+  #yuhao-worldlines .subtitle {
+    font-size: clamp(18px, 5.2cqw, 24px);
+  }
+  #yuhao-worldlines .receiver:after {
+    box-shadow: inset 0 0 2.5cqw 0.5cqw #03171ca6;
+  }
+}
+@container (max-width:425px) {
+  #yuhao-worldlines .topbar {
+    gap: 0;
+    justify-content: space-between;
+    padding-inline: 4.5%;
+  }
+  #yuhao-worldlines .topbar .portal {
+    margin: 0;
+    width: 32px;
+  }
+  #yuhao-worldlines .topbar :is(.portal, a) span {
+    display: none;
+  }
+  #yuhao-worldlines .topbar a {
+    min-width: 30px;
+  }
+}
+@container (max-width:338px) {
+  #yuhao-worldlines .topbar {
+    font-size: 12px;
+  }
+  #yuhao-worldlines .gate:before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #yuhao-worldlines .painting,
+  #yuhao-worldlines .roster canvas {
+    transition: none;
+  }
+  #yuhao-worldlines .glints {
+    display: none;
+  }
+}
+@container (min-width:640px) and (max-width:683px) {
+  #yuhao-worldlines .roster button {
+    font-size: 10px;
+  }
+}
+@container (min-width:640px) and (max-width:770px) {
+  #yuhao-worldlines .elsewhere {
+    gap: 1.55cqw;
+    font-size: 12px;
+  }
+  #yuhao-worldlines .elsewhere a {
+    gap: 3px;
+  }
+  #yuhao-worldlines .elsewhere svg {
+    width: 13px;
+  }
+  #yuhao-worldlines .intro {
+    width: 50cqw;
+  }
+}
+@container (max-width:406px) {
+  #yuhao-worldlines .elsewhere {
+    justify-content: space-between;
+    gap: 0;
+    font-size: 12px;
+  }
+  #yuhao-worldlines .elsewhere a:not(:last-child) svg {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  #yuhao-worldlines .topbar :is(button, a) {
+    min-height: 44px;
+  }
+  #yuhao-worldlines .run:after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+  }
+  #yuhao-worldlines .elsewhere a {
+    min-height: 44px;
+  }
+  #yuhao-worldlines .elsewhere a:last-child {
+    justify-content: center;
+    min-width: 42px;
+    margin-inline: -8px;
+  }
+}

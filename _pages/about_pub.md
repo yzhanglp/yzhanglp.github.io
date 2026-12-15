@@ -1,11 +1,6 @@
 ---
-permalink: /
-title: "About me"
-excerpt: "About me"
-author_profile: true
-redirect_from: 
-  - /about/
-  - /about.html
+# Superseded by the homepage in index.html.
+published: false
 ---
 
 Hi! I am a second year PhD student at [Imperial College London](https://www.imperial.ac.uk/), advised by [Tolga Birdal](https://tolgabirdal.github.io/) and [Gerard Pons-Moll](https://virtualhumans.mpi-inf.mpg.de/). Previously, I received my Bachelor's degree in Computer Science & Mathematics from the Hong Kong University of Science and Technology (HKUST).  
