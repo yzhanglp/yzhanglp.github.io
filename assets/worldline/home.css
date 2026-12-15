@@ -135,7 +135,7 @@ a svg {
   justify-content: flex-end;
   gap: clamp(18px, 2.9cqw, 34px);
   padding: 1.65cqw 5cqw 0 5.6cqw;
-  font-size: clamp(13px, 1.46cqw, 16px);
+  font-size: clamp(15px, 1.74cqw, 20px);
   text-shadow:
     0 1px 6px #00101f,
     0 0 14px #0c151f;
@@ -202,7 +202,7 @@ a svg {
 }
 #yuhao-worldlines .byline {
   color: #ffcf9e;
-  font-size: clamp(12px, 1.48cqw, 17px);
+  font-size: clamp(14px, 1.9cqw, 22px);
   font-weight: 500;
   letter-spacing: 0.015em;
 }
@@ -236,9 +236,9 @@ a svg {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0 clamp(10px, 1.93cqw, 27px);
+  gap: 0 1.4cqw;
   margin-top: 2.35cqw;
-  font-size: clamp(12px, 1.42cqw, 16px);
+  font-size: clamp(13px, 1.67cqw, 20px);
 }
 #yuhao-worldlines .elsewhere a {
   display: inline-flex;
@@ -250,7 +250,7 @@ a svg {
   color: #ffcf9e;
 }
 #yuhao-worldlines .elsewhere svg {
-  width: 1.24em;
+  width: 1.32em;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -536,6 +536,9 @@ a svg {
 #yuhao-worldlines .bio-copy p + p {
   margin-top: 0.78em;
 }
+#yuhao-worldlines #wl-bio .invite {
+  text-wrap: balance;
+}
 #yuhao-worldlines .bio-copy a {
   color: var(--rust);
 }
@@ -637,6 +640,9 @@ a svg {
   align-items: center;
   padding: clamp(23px, 3.4cqw, 38px) 0;
   border-bottom: 1px solid var(--muteline);
+}
+#yuhao-worldlines #wl-research .venue {
+  font-size: clamp(14px, 0.88cqw + 7px, 21px);
 }
 #yuhao-worldlines .venue,
 #yuhao-worldlines .speaker {
@@ -928,6 +934,10 @@ a svg {
   gap: 0.44em;
   color: #ffe2bd;
 }
+#yuhao-worldlines .topbar .portal svg {
+  width: max(19px, 1.2em);
+  height: auto;
+}
 #yuhao-worldlines:not([data-page="night"]) :is(.receiver, .subtitle, .tv-chat),
 #yuhao-worldlines[data-page="night"] :is(.greeting, .intro p, .phosphor, .bloom, .readout, .frozen) {
   display: none;
@@ -1086,15 +1096,18 @@ a svg {
   }
   #yuhao-worldlines .topbar {
     padding: min(1.65cqw, 28px) var(--gutter) 0;
-    font-size: var(--small);
     gap: min(2.9cqw, 44px);
   }
   #yuhao-worldlines .intro {
     left: var(--gutter);
     width: min(45cqw, 745px);
   }
+  #yuhao-worldlines .topbar,
+  #yuhao-worldlines .elsewhere {
+    font-size: min(0.63cqw + 12px, 24px);
+  }
   #yuhao-worldlines .byline {
-    font-size: var(--copy);
+    font-size: min(0.6cqw + 15px, 27px);
   }
   #yuhao-worldlines h1 {
     font-size: clamp(84px, 4cqw + 37px, 116px);
@@ -1110,8 +1123,7 @@ a svg {
     font-size: clamp(31px, 1.45cqw + 14px, 41px);
   }
   #yuhao-worldlines .elsewhere {
-    font-size: var(--small);
-    gap: 0 min(1.93cqw, 35px);
+    gap: 0 min(1.5cqw, 30px);
     margin-top: min(2.35cqw, 42px);
   }
   #yuhao-worldlines .readout {
@@ -1263,7 +1275,8 @@ a svg {
   }
   #yuhao-worldlines .topbar {
     padding: 13px 5.7% 0;
-    gap: 5cqw;
+    gap: 2.35cqw;
+    font-size: clamp(15px, 3.4cqw, 17px);
   }
   #yuhao-worldlines .intro {
     position: relative;
@@ -1286,12 +1299,16 @@ a svg {
     max-width: 28em;
   }
   #yuhao-worldlines .elsewhere {
-    gap: 0 4cqw;
+    gap: 0;
+    justify-content: space-between;
     margin-top: 10px;
-    font-size: clamp(12px, 3.2cqw, 15px);
+    font-size: clamp(13px, 3.56cqw, 18px);
+  }
+  #yuhao-worldlines .elsewhere a {
+    gap: 0.2em;
   }
   #yuhao-worldlines .byline {
-    font-size: clamp(12px, 3.25cqw, 16px);
+    font-size: clamp(13px, 4.05cqw, 18px);
   }
   #yuhao-worldlines .readout {
     font-size: clamp(9px, 2.4cqw, 12px);
@@ -1336,9 +1353,6 @@ a svg {
   }
 }
 @container (max-width:639px) {
-  #yuhao-worldlines .topbar {
-    gap: 3.6cqw;
-  }
   #yuhao-worldlines[data-page="night"] .studio {
     --scene: clamp(211cqw, 151cqw + 312px, 255cqw);
     padding-bottom: calc(var(--scene) * 0.351);
@@ -1367,6 +1381,7 @@ a svg {
     gap: 0;
     justify-content: space-between;
     padding-inline: 4.5%;
+    font-size: clamp(13.5px, 4.05cqw, 16px);
   }
   #yuhao-worldlines .topbar .portal {
     margin: 0;
@@ -1380,9 +1395,6 @@ a svg {
   }
 }
 @container (max-width:338px) {
-  #yuhao-worldlines .topbar {
-    font-size: 12px;
-  }
   #yuhao-worldlines .gate:before {
     display: none;
   }
@@ -1398,24 +1410,22 @@ a svg {
 }
 @container (min-width:640px) and (max-width:770px) {
   #yuhao-worldlines .elsewhere {
-    gap: 1.55cqw;
-    font-size: 12px;
+    gap: 1.15cqw;
+    font-size: 1.91cqw;
   }
   #yuhao-worldlines .elsewhere a {
-    gap: 3px;
+    gap: 0.17em;
   }
   #yuhao-worldlines .elsewhere svg {
-    width: 13px;
+    width: 1.22em;
   }
   #yuhao-worldlines .intro {
     width: 50cqw;
   }
 }
-@container (max-width:406px) {
+@container (max-width:359px) {
   #yuhao-worldlines .elsewhere {
-    justify-content: space-between;
-    gap: 0;
-    font-size: 12px;
+    font-size: 14px;
   }
   #yuhao-worldlines .elsewhere a:not(:last-child) svg {
     display: none;
@@ -1436,6 +1446,6 @@ a svg {
   #yuhao-worldlines .elsewhere a:last-child {
     justify-content: center;
     min-width: 42px;
-    margin-inline: -8px;
+    margin-inline: -4px -8px;
   }
 }
