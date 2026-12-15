@@ -21,8 +21,10 @@
   };
   const cast = ["", "Eagle", "Robot", "Rabbit", "Octopus", "Fire ant", "Chicken"];
   const subject = ["", "an eagle", "a robot", "a rabbit", "an octopus", "a fire ant", "a chicken"];
-  const cycle = 120,
-    ticksPerSample = 2;
+  // Play the first five seconds at the original 10 samples/s, skipping the idle tail.
+  const ticksPerSample = 2,
+    ticksPerSecond = 10 * ticksPerSample,
+    cycle = 5 * ticksPerSecond;
   const waves = [];
   function unpackRig(rig) {
     // Coordinates and silhouettes share the same 60 timestamps per 6-second greeting.
@@ -205,7 +207,7 @@
   function waveLoop(now) {
     const elapsed = previous ? Math.min(120, now - previous) : 0;
     previous = now;
-    state.frame += elapsed * 0.02;
+    state.frame += (elapsed * ticksPerSecond) / 1000;
     if (state.frame >= cycle) shift(true);
     else waveFrame();
     waveTick = requestAnimationFrame(waveLoop);
@@ -567,7 +569,10 @@
     cut(".foxview", state.wipe);
     drawRig();
   };
-  function route(page) {
+  function route(page, inPlace = false) {
+    // A shorter panel would otherwise pull the tab bar down on tall screens.
+    const paper = q(".paper");
+    paper.style.minHeight = inPlace ? Math.ceil(innerHeight - paper.getBoundingClientRect().top) + "px" : "";
     state.route = page;
     for (const link of all("[data-route]")) {
       if (link.dataset.route === page) link.setAttribute("aria-current", "location");
@@ -593,7 +598,13 @@
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
       const page = link.dataset.route;
       const target = document.getElementById(link.hash.slice(1));
-      route(page);
+      // The tabs below About switch panels in place. Only the header links scroll.
+      const inPlace = link === target;
+      if (inPlace) {
+        e.preventDefault();
+        if (location.hash !== link.hash) history.replaceState(history.state, "", link.hash);
+      }
+      route(page, inPlace);
       if (!e.detail) target.focus({ preventScroll: true });
     };
   function linkedPage() {
