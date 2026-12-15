@@ -1,16 +1,12 @@
 html {
-  background: #f1ede6;
+  background: #faf8f2;
 }
 html:has([data-page="night"]) {
-  background: #091418;
+  background: #15222a;
   color-scheme: dark;
 }
 body {
   margin: 0;
-}
-#yuhao-worldlines {
-  max-width: 1180px;
-  margin-inline: auto;
 }
 button,
 a {
@@ -38,6 +34,9 @@ a svg {
 }
 
 #yuhao-worldlines {
+  --gutter: max(5.6cqw, 19cqw - 160px, 50cqw - 870px);
+  --copy: clamp(17px, 0.58cqw + 10px, 21px);
+  --small: clamp(16px, 0.5cqw + 10px, 20px);
   --paper: light-dark(#faf8f2, #171d20);
   --ink: light-dark(#242626, #f5f0e7);
   --dim: light-dark(#595c5c, #b5bbb9);
@@ -499,7 +498,7 @@ a svg {
   grid-template-columns: 17.6% 1fr;
   align-items: start;
   gap: 4cqw;
-  margin: 0 5.6%;
+  margin: 0 var(--gutter);
   padding: clamp(28px, 3.8cqw, 44px) 0 clamp(22px, 3.3cqw, 38px);
   border-bottom: 1px solid var(--muteline);
   font-size: clamp(16px, 1.57cqw, 17px);
@@ -595,8 +594,7 @@ a svg {
   }
 }
 #yuhao-worldlines .paper {
-  padding: 0 5.6%;
-  background: var(--paper);
+  margin-inline: var(--gutter);
 }
 #yuhao-worldlines .chapters {
   display: flex;
@@ -1062,6 +1060,160 @@ a svg {
 #yuhao-worldlines[data-page="night"] .studio:after {
   background: linear-gradient(90deg, #081621eb 0%, #0c142184 40%, transparent 66%);
 }
+/* Keep the illustration full bleed and align the text and demos to a shared reading width. */
+@container (min-width: 1180px) {
+  #yuhao-worldlines .studio {
+    --scene: min(2090px, max(28cqw + 983px, 40cqw + 725px));
+    --tv-offset: min(23cqw, 440px);
+    background: #0b151e;
+    height: calc(var(--scene) * 819 / 1920);
+  }
+  #yuhao-worldlines .scenery {
+    left: calc(50% + var(--tv-offset) - var(--scene) * 0.7259);
+    width: var(--scene);
+  }
+  /* Align the wider painting's CRT glass with the screen and the worldline meter. */
+  #yuhao-worldlines .painting {
+    inset: -12.74% auto auto -22.2%;
+    width: 163.92%;
+    height: 128.14%;
+    background-image: url(studio-wide.avif);
+    mask-image: linear-gradient(to right, transparent, black 7% 94%, transparent);
+  }
+  #yuhao-worldlines .tube-screen {
+    top: 32.4%;
+    height: 35.6%;
+  }
+  #yuhao-worldlines .studio:after,
+  #yuhao-worldlines[data-page="night"] .studio:after {
+    background:
+      linear-gradient(#06101bd4, transparent 20%),
+      linear-gradient(90deg, #08141e54, #08141ebb var(--gutter), #08141eb8 calc(50% - 130px), transparent calc(50% + 148px));
+  }
+  #yuhao-worldlines .run {
+    right: max(2%, var(--gutter) - 64px);
+    width: 40px;
+    height: 40px;
+  }
+  #yuhao-worldlines .topbar {
+    padding: min(1.65cqw, 28px) var(--gutter) 0;
+    font-size: var(--small);
+    gap: min(2.9cqw, 44px);
+  }
+  #yuhao-worldlines .intro {
+    left: var(--gutter);
+    width: min(45cqw, 745px);
+  }
+  #yuhao-worldlines .byline {
+    font-size: var(--copy);
+  }
+  #yuhao-worldlines h1 {
+    font-size: clamp(84px, 4cqw + 37px, 116px);
+    margin: 0.1em 0 0.24em -0.04em;
+  }
+  #yuhao-worldlines .intro p {
+    font-size: clamp(21px, 1cqw + 9px, 28px);
+  }
+  #yuhao-worldlines .greeting {
+    font-size: clamp(24px, 1.15cqw + 11px, 33px);
+  }
+  #yuhao-worldlines .subtitle {
+    font-size: clamp(31px, 1.45cqw + 14px, 41px);
+  }
+  #yuhao-worldlines .elsewhere {
+    font-size: var(--small);
+    gap: 0 min(1.93cqw, 35px);
+    margin-top: min(2.35cqw, 42px);
+  }
+  #yuhao-worldlines .readout {
+    font-size: clamp(12px, 0.88cqw, 15px);
+  }
+  #yuhao-worldlines .plate {
+    font-size: clamp(15px, 1.16cqw, 19px);
+  }
+  #yuhao-worldlines .receiver:after {
+    box-shadow: inset 0 0 23px 4px #03171ca6;
+  }
+  #yuhao-worldlines #wl-bio {
+    grid-template-columns: min(15.6cqw, 206px) minmax(0, 1fr);
+    gap: min(4cqw, 68px);
+    padding-block: min(3.5cqw, 47px) min(3.25cqw, 42px);
+  }
+  #yuhao-worldlines #wl-bio,
+  #yuhao-worldlines #wl-night {
+    font-size: var(--copy);
+  }
+  #yuhao-worldlines #wl-bio h2,
+  #yuhao-worldlines .off-duty h2 {
+    font-size: clamp(34px, 1.2cqw + 20px, 42px);
+  }
+  #yuhao-worldlines #wl-night {
+    gap: min(6cqw, 98px);
+    padding-block: min(3.2cqw, 50px) min(3.7cqw, 60px);
+  }
+  #yuhao-worldlines .favourites {
+    padding-left: min(4.2cqw, 72px);
+  }
+  #yuhao-worldlines .favourites dd {
+    font-size: clamp(23px, 1.55cqw, 29px);
+  }
+  #yuhao-worldlines .chapters {
+    gap: min(4.5cqw, 76px);
+  }
+  #yuhao-worldlines .chapters a {
+    font-size: clamp(21px, 0.7cqw + 13px, 26px);
+    padding-block: 1.1em;
+  }
+  #yuhao-worldlines article {
+    grid-template-columns: 45% minmax(0, 1fr);
+    gap: min(4.2cqw, 82px);
+    padding-block: min(3.3cqw, 48px);
+  }
+  #yuhao-worldlines .venue,
+  #yuhao-worldlines .favourites dt,
+  #yuhao-worldlines .credit,
+  #yuhao-worldlines .captions {
+    font-size: clamp(14px, 0.95cqw, 17px);
+  }
+  #yuhao-worldlines h2 {
+    font-size: clamp(39px, 1.75cqw + 18px, 54px);
+  }
+  #yuhao-worldlines .worktitle {
+    font-size: clamp(19px, 0.8cqw + 10px, 26px);
+    text-wrap: pretty;
+  }
+  #yuhao-worldlines .authors,
+  #yuhao-worldlines .resources {
+    font-size: var(--small);
+  }
+  #yuhao-worldlines .roster canvas {
+    max-width: min(4cqw, 68px);
+  }
+  #yuhao-worldlines .roster button {
+    font-size: clamp(11px, 0.84cqw, 15px);
+  }
+  #yuhao-worldlines #wl-projects {
+    gap: min(3.6cqw, 64px);
+    padding-block: min(3.3cqw, 56px) min(4.5cqw, 76px);
+  }
+  #yuhao-worldlines #wl-projects h2 {
+    font-size: clamp(27px, 1.25cqw + 12px, 36px);
+  }
+}
+@container (min-width: 1350px) {
+  #yuhao-worldlines .bio-copy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: min(3.5cqw, 66px);
+  }
+  #yuhao-worldlines #wl-about {
+    grid-column: 1 / -1;
+  }
+  #yuhao-worldlines .bio-copy p + p {
+    margin: 0;
+  }
+}
+
 @container (max-width:759px) {
   #yuhao-worldlines #wl-night {
     grid-template-columns: 1fr;

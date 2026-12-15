@@ -10,7 +10,7 @@
     world: 4,
     paused: media.matches,
     held: false,
-    frame: 42,
+    frame: media.matches ? 42 : 0,
     night: false,
     route: "research",
     sam: 100,
@@ -205,8 +205,9 @@
   function waveLoop(now) {
     const elapsed = previous ? Math.min(120, now - previous) : 0;
     previous = now;
-    state.frame = (state.frame + elapsed * 0.02) % cycle;
-    waveFrame();
+    state.frame += elapsed * 0.02;
+    if (state.frame >= cycle) shift(true);
+    else waveFrame();
     waveTick = requestAnimationFrame(waveLoop);
   }
   function playWave() {
@@ -222,7 +223,7 @@
     screen.setAttribute("aria-pressed", String(held));
     screen.setAttribute("aria-label", held ? "Resume the greeting" : "Pause the greeting at this frame");
     waveFrame();
-    if (!held && showWave && !document.hidden) waveTick = requestAnimationFrame(waveLoop);
+    if (waves.length && !held && showWave && !document.hidden) waveTick = requestAnimationFrame(waveLoop);
   }
   function cut(selector, value) {
     const bar = q(selector + " .cut"),
@@ -473,7 +474,7 @@
     if (animate && !media.matches && !state.paused && speech.animate)
       caption = speech.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
   }
-  function mark(animated = false) {
+  function mark(animated = false, announce = true) {
     cancelAnimationFrame(reel);
     const night = state.night;
     root.dataset.page = night ? "night" : "day";
@@ -510,7 +511,7 @@
     } else set(400);
     q(".readout").textContent = label;
     q(".greeting").textContent = "How would " + subject[state.world] + " wave hello?";
-    q("#wl-current").textContent = "Worldline " + code + " · " + label;
+    q("#wl-current").textContent = announce ? "Worldline " + code + " · " + label : "";
     waveFrame();
   }
   function target() {
@@ -523,15 +524,19 @@
 
     drawMotion();
   }
-  function shift() {
+  function shift(automatic = false) {
     if (state.night) {
       toggleGate();
       return;
     }
-    state.world = (state.world % 6) + 1;
-    mark(true);
+    state.world = (state.world % (cast.length - 1)) + 1;
+    // Carry over the sub-frame remainder. A manual cut starts a fresh
+    // greeting unless the viewer has frozen a pose to compare characters.
+    if (automatic) state.frame %= cycle;
+    else if (!state.held && !state.paused) state.frame = previous = 0;
+    mark(true, !automatic);
   }
-  q(".meter").onclick = shift;
+  q(".meter").onclick = () => shift();
   screen.onclick = () => {
     if (state.night) {
       state.line = (state.line + 1) % dialogue.length;
@@ -627,7 +632,7 @@
     })
     .then((items) => {
       waves.push(...items.map(unpackRig));
-      waveFrame();
+      playWave();
     })
     .catch(() => {
       q(".readout").textContent = "Signal lost";
