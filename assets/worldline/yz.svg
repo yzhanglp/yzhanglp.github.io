@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Yuhao Zhang</title>
+  <defs>
+    <linearGradient id="amber" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#ff941a"/>
+      <stop offset=".42" stop-color="#ffdc63"/>
+      <stop offset=".77" stop-color="#ff9814"/>
+      <stop offset="1" stop-color="#ffb73c"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @media (max-width: 24px) { #inset { display: none } }
+  </style>
+  <rect width="32" height="32" rx="5" fill="#090d12"/>
+  <path fill="url(#amber)" d="M1 6H7L10.6 11.6 14.5 6H31L22 21.5H30.5L27.6 26H13.4L22.9 10.3H17L13 16.6V23.5L8.5 28V16.7Z"/>
+  <path id="inset" fill="#110d0b" d="M3.6 7.4H6.35L10.6 14 15.2 7.4H28.5L19.55 22.9H28L26.85 24.65H15.85L25.4 8.9H16.3L11.6 16.2V22.9L9.9 24.6V16.3Z"/>
+</svg>
