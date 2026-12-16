@@ -559,16 +559,48 @@
     if (!state.paused) state.held = false;
     syncVideo();
   };
-  q(".compare .wipe").oninput = (e) => {
-    state.sam = e.target.valueAsNumber;
-    cut(".compare", state.sam);
-    drawMotion();
-  };
-  q(".foxview .wipe").oninput = (e) => {
-    state.wipe = e.target.valueAsNumber;
-    cut(".foxview", state.wipe);
-    drawRig();
-  };
+  function bindWipe(selector, key, draw) {
+    const canvas = q(selector + " canvas"),
+      input = q(selector + " .wipe");
+    function update(value) {
+      if (value === state[key]) return;
+      state[key] = value;
+      cut(selector, value);
+      draw();
+    }
+    // Keep the native range for keyboard users and desktop pointers. On touch
+    // screens the canvas receives the pointer and the browser owns vertical pans.
+    input.oninput = () => update(input.valueAsNumber);
+    let start;
+    canvas.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
+      canvas.setPointerCapture(e.pointerId);
+    };
+    function slide(e) {
+      if (e.pointerId !== start?.id) return;
+      if (!start.dragging) {
+        const dx = Math.abs(e.clientX - start.x),
+          dy = Math.abs(e.clientY - start.y);
+        if (Math.max(dx, dy) < 6) {
+          if (e.type !== "pointerup") return;
+        } else if (dy >= dx) {
+          start = null;
+          return;
+        }
+        start.dragging = true;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const percent = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+      update(Math.max(0, Math.min(100, percent)));
+    }
+    canvas.onpointermove = canvas.onpointerup = slide;
+    canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
+      if (start?.id === e.pointerId) start = null;
+    };
+  }
+  bindWipe(".compare", "sam", drawMotion);
+  bindWipe(".foxview", "wipe", drawRig);
   function route(page, inPlace = false) {
     // A shorter panel would otherwise pull the tab bar down on tall screens.
     const paper = q(".paper");

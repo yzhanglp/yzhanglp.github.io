@@ -695,6 +695,7 @@ a svg {
   vertical-align: top;
 }
 #yuhao-worldlines .resources {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   gap: 0.55em;
@@ -716,6 +717,19 @@ a svg {
 #yuhao-worldlines .resources svg {
   width: 1.13em;
   height: 1.13em;
+}
+@container (max-width: 26em) {
+  #yuhao-worldlines .resources:has(> :nth-child(4)) a {
+    flex-grow: 1;
+    justify-content: center;
+    padding-inline: 0.4em;
+    gap: 0.3em;
+  }
+}
+@container (max-width: 22.6em) {
+  #yuhao-worldlines .resources:has(> :nth-child(4)) a {
+    flex-basis: 45%;
+  }
 }
 #yuhao-worldlines .resources a:is(:hover, :focus-visible) {
   background: color-mix(in srgb, currentColor 16%, transparent);
@@ -885,6 +899,17 @@ a svg {
   appearance: none;
   width: 1px;
   height: 38px;
+}
+/* A native range covering the whole image can claim a swipe before it scrolls. */
+@media (any-pointer: coarse) {
+  #yuhao-worldlines .wipe {
+    pointer-events: none;
+  }
+  #yuhao-worldlines :is(.pair, .ensemble) {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: ew-resize;
+  }
 }
 #yuhao-worldlines :is(.foxview, .compare):has(:focus-visible) {
   outline: 2px solid #228276;
