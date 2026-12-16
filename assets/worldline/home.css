@@ -258,6 +258,8 @@ a svg {
 }
 #yuhao-worldlines .elsewhere svg {
   width: 1.32em;
+}
+#yuhao-worldlines :is(.elsewhere, .resources) svg {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -669,10 +671,20 @@ a svg {
   text-wrap: pretty;
 }
 #yuhao-worldlines .authors {
-  font-size: clamp(13px, 1.49cqw, 16px);
+  font-size: clamp(14px, 1.49cqw, 16px);
   margin-top: 0.65em;
-  line-height: 1.45;
+  line-height: 1.6;
+  text-wrap: balance;
   color: var(--dim);
+}
+#yuhao-worldlines .authors :is(a, strong) {
+  white-space: nowrap;
+}
+#yuhao-worldlines .authors a {
+  color: light-dark(#38646b, #a2d5d5);
+}
+#yuhao-worldlines .authors a:is(:hover, :focus-visible) {
+  color: var(--rust);
 }
 #yuhao-worldlines .authors strong {
   color: var(--ink);
@@ -685,11 +697,33 @@ a svg {
 #yuhao-worldlines .resources {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 1.48em;
+  gap: 0.55em;
   color: var(--rust);
-  margin-top: 1em;
+  margin-top: 0.9em;
   font-size: clamp(13px, 1.47cqw, 16px);
   font-weight: 500;
+}
+#yuhao-worldlines .resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38em;
+  padding: 0.45em 0.72em;
+  min-height: 34px;
+  line-height: 1.25;
+  border-radius: 0.46em;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+#yuhao-worldlines .resources svg {
+  width: 1.13em;
+  height: 1.13em;
+}
+#yuhao-worldlines .resources a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  text-decoration: none;
+}
+#yuhao-worldlines :is(.resources, .authors) a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 #yuhao-worldlines .credit {
   font-size: 13px;
@@ -1344,7 +1378,6 @@ a svg {
     font-size: 16px;
   }
   #yuhao-worldlines .resources {
-    gap: 8px 1.25em;
     margin-top: 10px;
     font-size: 14px;
   }
@@ -1434,7 +1467,8 @@ a svg {
   }
 }
 @media (pointer: coarse) {
-  #yuhao-worldlines .topbar :is(button, a) {
+  #yuhao-worldlines .topbar :is(button, a),
+  #yuhao-worldlines .resources a {
     min-height: 44px;
   }
   #yuhao-worldlines .run:after {

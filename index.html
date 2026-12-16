@@ -26,11 +26,25 @@ redirect_from:
   {% include head/icons.html %}
   <link rel="alternate" type="application/atom+xml" title="Yuhao Zhang" href="/feed.xml">
   <link rel="preload" href="/assets/worldline/studio-trees.avif" as="image">
-  <link rel="stylesheet" href="/assets/worldline/home.css?v=8d0c9771ad">
+  <link rel="stylesheet" href="/assets/worldline/home.css?v=ea47fd539b">
   <script defer src="/assets/worldline/home.js?v=8ac13b14c3"></script>
 </head>
 <body>
 <div id="yuhao-worldlines" data-page="day" aria-label="Yuhao Zhang · Motion across worldlines" lang="en">
+  <svg aria-hidden="true" class="sr" width="0" height="0">
+    <symbol id="wl-page" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+    </symbol>
+    <symbol id="wl-paper" viewBox="0 0 24 24">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/>
+    </symbol>
+    <symbol id="wl-code" viewBox="0 0 24 24">
+      <path d="M9 21v-4c-4-.7-6-2.2-6-6a6 6 0 0 1 2-4.5Q4 4.5 5 2q2-.1 5 2h4q3-2.1 5-2 1 2.5 0 4.5a6 6 0 0 1 2 4.5q0 5-6 6v4m-6-1q-4 .6-5-2T1 16"/>
+    </symbol>
+    <symbol id="wl-blog" viewBox="0 0 24 24">
+      <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/>
+    </symbol>
+  </svg>
   <header class="studio">
     <div class="scenery">
       <div class="painting"></div>
@@ -76,7 +90,7 @@ redirect_from:
       <div class="elsewhere">
         <a href="mailto:yuhao.zhang25@ic.ac.uk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
         <a href="https://scholar.google.com/citations?user=B2BD-w8AAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-6 11 6-11 6zM5 11v6q7 6 14 0v-6m3-2v8"/></svg>Scholar</a>
-        <a href="https://github.com/yzhanglp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-4c-4-.7-6-2.2-6-6a6 6 0 0 1 2-4.5Q4 4.5 5 2q2-.1 5 2h4q3-2.1 5-2 1 2.5 0 4.5a6 6 0 0 1 2 4.5q0 5-6 6v4m-6-1q-4 .6-5-2T1 16"/></svg>GitHub</a>
+        <a href="https://github.com/yzhanglp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wl-code"/></svg>GitHub</a>
         <a href="https://www.linkedin.com/in/yuhao-zhang-67a410254/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.4v6.7m0-10v.3m4 3v6.7m0-3.8a2.9 2.9 0 0 1 5.8 0v3.8"/></svg>LinkedIn</a>
         <a href="https://x.com/yzhanglp" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.2L21 21h-5.2zM3 21l7.5-8.45M13.5 11.45 21 3"/></svg></a>
       </div>
@@ -128,11 +142,11 @@ redirect_from:
           <div class="venue">NeurIPS 2026</div>
           <h2>SAMoR</h2>
           <p class="worktitle">Motion Modelling for Articulated Objects of Any Skeleton and Topology</p>
-          <p class="authors"><strong>Yuhao Zhang</strong>, Gerard Pons-Moll<sup>†</sup>, Tolga Birdal<sup>†</sup></p>
+          <p class="authors"><strong>Yuhao Zhang</strong>, <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html">Gerard Pons-Moll</a><sup>†</sup>, <a href="https://tolgabirdal.github.io/">Tolga Birdal</a><sup>†</sup></p>
           <div class="resources">
-            <a href="https://circle-group.github.io/research/SaMoR/">Project ↗</a>
-            <a href="https://arxiv.org/abs/2607.02148">Paper ↗</a>
-            <a href="https://github.com/yzhanglp/SAMoR">Code ↗</a>
+            <a href="https://circle-group.github.io/research/SaMoR/"><svg aria-hidden="true"><use href="#wl-page"/></svg>Page</a>
+            <a href="https://arxiv.org/abs/2607.02148"><svg aria-hidden="true"><use href="#wl-paper"/></svg>Paper</a>
+            <a href="https://github.com/yzhanglp/SAMoR"><svg aria-hidden="true"><use href="#wl-code"/></svg>Code</a>
           </div>
         </div>
       </article>
@@ -149,10 +163,11 @@ redirect_from:
           <div class="venue">SIGGRAPH 2025</div>
           <h2>Anymate</h2>
           <p class="worktitle">A Dataset and Baselines for Learning 3D Object Rigging</p>
-          <p class="authors">Yufan Deng*, <strong>Yuhao Zhang*</strong>, Chen Geng, Shangzhe Wu<sup>†</sup>, Jiajun Wu<sup>†</sup></p>
+          <p class="authors"><a href="https://yufandeng.com/">Yufan Deng</a>*, <strong>Yuhao Zhang*</strong>, <a href="https://chen-geng.com/">Chen Geng</a>, <a href="https://www.elliottwu.com/">Shangzhe Wu</a><sup>†</sup>, <a href="https://jiajunwu.com/">Jiajun Wu</a><sup>†</sup></p>
           <div class="resources">
-            <a href="https://anymate3d.github.io/">Project ↗</a><a href="https://arxiv.org/abs/2505.06227">Paper ↗</a>
-            <a href="https://github.com/yfde/Anymate">Code ↗</a><a href="https://huggingface.co/spaces/yfdeng/Anymate">Demo ↗</a>
+            <a href="https://anymate3d.github.io/"><svg aria-hidden="true"><use href="#wl-page"/></svg>Page</a>
+            <a href="https://arxiv.org/abs/2505.06227"><svg aria-hidden="true"><use href="#wl-paper"/></svg>Paper</a>
+            <a href="https://github.com/yfde/Anymate"><svg aria-hidden="true"><use href="#wl-code"/></svg>Code</a>
           </div>
         </div>
       </article>
@@ -165,10 +180,11 @@ redirect_from:
           <div class="venue">ECCV 2024</div>
           <h2>DragVideo</h2>
           <p class="worktitle">Interactive Drag-style Video Editing</p>
-          <p class="authors">Yufan Deng*, Ruida Wang*, <strong>Yuhao Zhang*</strong>, Yu-Wing Tai<sup>†</sup>, Chi-Keung Tang<sup>†</sup></p>
+          <p class="authors"><a href="https://yufandeng.com/">Yufan Deng</a>*, <a href="https://rickyskywalker.github.io/">Ruida Wang</a>*, <strong>Yuhao Zhang*</strong>, <a href="https://yuwingtai.github.io/">Yu-Wing Tai</a><sup>†</sup>, <a href="https://cse.hkust.edu.hk/~cktang/">Chi-Keung Tang</a><sup>†</sup></p>
           <div class="resources">
-            <a href="https://dragvideo.github.io/">Project ↗</a><a href="https://arxiv.org/abs/2312.02216">Paper ↗</a>
-            <a href="https://github.com/RickySkywalker/DragVideo-Official">Code ↗</a>
+            <a href="https://dragvideo.github.io/"><svg aria-hidden="true"><use href="#wl-page"/></svg>Page</a>
+            <a href="https://arxiv.org/abs/2312.02216"><svg aria-hidden="true"><use href="#wl-paper"/></svg>Paper</a>
+            <a href="https://github.com/RickySkywalker/DragVideo-Official"><svg aria-hidden="true"><use href="#wl-code"/></svg>Code</a>
           </div>
         </div>
       </article>
@@ -179,13 +195,20 @@ redirect_from:
         <a class="cover" href="https://openworldrpg.ai/"><img loading="lazy" decoding="async" width="1400" height="731" src="/assets/worldline/openworld.png" alt="OpenWorld learns a rule for a ferrykeeper caught in the rain."></a>
         <div class="venue">With the OpenWorld team <time>2026</time></div>
         <h2><a href="https://openworldrpg.ai/">OpenWorld: A Large Symbolic World</a></h2>
-        <div class="resources"><a href="https://openworldrpg.ai/">Project ↗</a><a href="https://openworldrpg.ai/news/launch/">Blog ↗</a><a href="https://github.com/SihanXU/openworld">Code ↗</a></div>
+        <div class="resources">
+          <a href="https://openworldrpg.ai/"><svg aria-hidden="true"><use href="#wl-page"/></svg>Page</a>
+          <a href="https://openworldrpg.ai/news/launch/"><svg aria-hidden="true"><use href="#wl-blog"/></svg>Blog</a>
+          <a href="https://github.com/SihanXU/openworld"><svg aria-hidden="true"><use href="#wl-code"/></svg>Code</a>
+        </div>
       </article>
       <article>
         <a class="cover" href="https://harness.lmms-lab.com/"><img loading="lazy" decoding="async" width="1400" height="731" src="/assets/worldline/harness.webp" alt="The Harness with a layered diagram of the agent control system."></a>
         <div class="venue">With LMMS Lab <time>2026</time></div>
         <h2><a href="https://harness.lmms-lab.com/">The Harness: Automatic Control for Intelligence in Action</a></h2>
-        <div class="resources"><a href="https://harness.lmms-lab.com/">Project ↗</a><a href="https://github.com/EvolvingLMMs-Lab/the-harness">Code ↗</a></div>
+        <div class="resources">
+          <a href="https://harness.lmms-lab.com/"><svg aria-hidden="true"><use href="#wl-page"/></svg>Page</a>
+          <a href="https://github.com/EvolvingLMMs-Lab/the-harness"><svg aria-hidden="true"><use href="#wl-code"/></svg>Code</a>
+        </div>
       </article>
     </section>
   </main>
