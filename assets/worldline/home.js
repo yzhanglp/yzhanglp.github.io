@@ -95,11 +95,26 @@
       "s";
     q(".glints").append(spark);
   }
+  // Touch devices play just the selected pair, without copying an entire
+  // multi-character video atlas to a canvas on every frame.
+  const native = matchMedia("(any-pointer: coarse), (max-width: 639px)").matches;
+  const mobileDir = "/assets/worldline/mobile/";
   const clips = {};
+  root.classList.toggle("native-previews", native);
   for (const video of all("video[data-clip]")) {
     const key = video.dataset.clip;
     clips[key] = video;
     video.muted = true;
+    if (!native) continue;
+    const canvas = q({ motion: ".pair", rig: ".ensemble", drag: ".montage" }[key]);
+    if (key === "drag") {
+      video.className = canvas.className;
+      video.setAttribute("aria-label", canvas.getAttribute("aria-label"));
+      canvas.replaceWith(video);
+    } else {
+      video.setAttribute("aria-hidden", "true");
+      canvas.before(video);
+    }
   }
   const surfaces = {};
   for (const canvas of all("canvas")) surfaces[canvas.className] = canvas.getContext("2d");
@@ -231,6 +246,7 @@
     const bar = q(selector + " .cut"),
       control = q(selector + " .wipe");
     bar.style.left = value + "%";
+    if (native) bar.parentElement.style.setProperty("--split", value + "%");
     bar.querySelector("span").style.marginLeft = value < 6 ? "12px" : value > 94 ? "-12px" : "0";
     if (control.valueAsNumber !== value) control.value = value;
     control.setAttribute("aria-valuetext", value + "% mesh, " + (100 - value) + "% skeleton");
@@ -256,6 +272,7 @@
       if (state.target === n) return;
       const dir = Math.sign(n - state.target);
       state.target = n;
+      if (native) loadClip("motion");
       target();
       if (!media.matches && !state.paused && thumb.animate)
         thumb.animate(
@@ -268,22 +285,27 @@
         );
     };
   }
-  function portraits() {
-    const m = source("motion");
+  function portraits(m) {
     if (!m) return;
     const w = (m.videoWidth || m.naturalWidth) / 7,
-      h = (m.videoHeight || m.naturalHeight) / 2;
+      h = m.videoHeight ? m.videoHeight / 2 : m.naturalHeight;
     thumbs.forEach((ctx, i) => {
       const k = [1, 1.07, 1, 1, 1, 1][i];
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(m, w * (i + 1), 0, w, h, 54 - 46 * k, 45 - 50 * k, 92 * k, 100 * k);
     });
   }
-  clips.motion.addEventListener("loadeddata", portraits);
-  clips.motion.addEventListener("seeked", portraits, { once: true });
-  portraits();
+  if (native) {
+    const sheet = new Image();
+    sheet.onload = () => portraits(sheet);
+    sheet.src = mobileDir + "targets.webp";
+  } else {
+    clips.motion.addEventListener("loadeddata", () => portraits(source("motion")));
+    clips.motion.addEventListener("seeked", () => portraits(source("motion")), { once: true });
+  }
   // One frame contains two rows (mesh and skeleton) with source + six target columns.
   function drawMotion() {
+    if (native) return drawOverlay("motion", surfaces.pair, state.sam);
     if (state.route !== "research") return;
     const c = surfaces.pair,
       m = source("motion");
@@ -334,6 +356,7 @@
   // Both views are encoded in one frame, so the comparison never drifts.
   const fox = q(".foxview");
   function drawRig() {
+    if (native) return drawOverlay("rig", surfaces.ensemble, state.wipe);
     if (state.route !== "research") return;
     const frame = source("rig");
     if (!frame) return;
@@ -353,44 +376,92 @@
     if (split < w) c.drawImage(frame, split, h, w - split, h, split, 0, w - split, h);
   }
   function drawDrag() {
-    if (state.route !== "research") return;
+    if (native || state.route !== "research") return;
     const m = source("drag");
     if (!m) return;
     const c = surfaces.montage;
     c.drawImage(m, 0, 0, c.canvas.width, c.canvas.height);
   }
   const draws = { motion: drawMotion, rig: drawRig, drag: drawDrag };
-  // Load only papers approaching the viewport. Use compact clips for data saver
-  // and devices that cannot decode the full-resolution two-pass frames.
+  // On phones object-fit shows the top (mesh) half of the video directly.
+  // Only copy the lower half when the skeleton has actually been revealed.
+  function drawOverlay(key, context, split) {
+    const video = source(key);
+    if (split === 100 || !video || state.route !== "research") return;
+    const w = video.videoWidth, h = video.videoHeight / 2;
+    if (context.canvas.width !== w) {
+      context.canvas.width = w;
+      context.canvas.height = h;
+    }
+    context.drawImage(video, 0, h, w, h, 0, 0, w, h);
+  }
+  function setPlayback(video, active) {
+    if (!video.hasAttribute("src")) return;
+    if (!active) {
+      if (!video.paused) video.pause();
+    } else if (video.paused) {
+      // Some phones require a fresh gesture. Retry on interaction, never in a loop.
+      video.play().catch(() => {});
+    }
+  }
+  function syncClip(key) {
+    setPlayback(clips[key], isActive(key));
+  }
+  function syncClips() {
+    for (const key of Object.keys(clips)) syncClip(key);
+  }
   function loadClip(key, small = navigator.connection?.saveData === true) {
     const video = clips[key];
-    video.onerror = small ? null : () => loadClip(key, true);
     video.preload = "auto";
-    video.src = small ? video.dataset.small : video.dataset.src;
-    if (isActive(key)) video.play().catch(() => {});
-  }
-  for (const k of Object.keys(clips)) {
-    const video = clips[k];
-    video.addEventListener("loadedmetadata", () => {
-      video.currentTime = k === "motion" ? 1.9 : k === "rig" ? 0.84 : 6.4;
-    });
-    video.addEventListener("loadeddata", draws[k]);
-    video.addEventListener("seeked", draws[k]);
-    if (video.requestVideoFrameCallback) {
-      const tick = () => {
-        draws[k]();
-        video.requestVideoFrameCallback(tick);
-      };
-      video.requestVideoFrameCallback(tick);
+    if (native) {
+      const name = key === "motion"
+        ? "samor-" + targets[state.target].toLowerCase().replace(" ", "-")
+        : key === "rig" ? "anymate" : "dragvideo";
+      if (key === "motion") surfaces.pair.clearRect(0, 0, surfaces.pair.canvas.width, surfaces.pair.canvas.height);
+      video.src = mobileDir + name + ".mp4";
     } else {
-      video.addEventListener("playing", () => {
-        const tick = () => {
-          draws[k]();
-          if (!video.paused) requestAnimationFrame(tick);
-        };
-        tick();
-      });
+      video.onerror = small ? null : () => loadClip(key, true);
+      video.src = small ? video.dataset.small : video.dataset.src;
     }
+    syncClip(key);
+  }
+  for (const [key, video] of Object.entries(clips)) {
+    const previewTime = key === "motion" ? 1.9 : key === "rig" ? 0.84 : 6.4;
+    video.addEventListener("loadedmetadata", () => {
+      if (!native || state.paused) video.currentTime = previewTime;
+    });
+    // Recover once after an OS interruption, respecting a deliberate pause.
+    let lastRetry = -Infinity;
+    video.addEventListener("pause", () => {
+      if (!isActive(key) || performance.now() - lastRetry < 2000) return;
+      lastRetry = performance.now();
+      setTimeout(() => syncClip(key), 160);
+    });
+    if (native && key === "drag") continue;
+    video.addEventListener("loadeddata", draws[key]);
+    video.addEventListener("seeked", draws[key]);
+    let pending = 0;
+    function schedule() {
+      if (pending || video.paused || !isActive(key)) return;
+      pending = video.requestVideoFrameCallback
+        ? video.requestVideoFrameCallback(tick)
+        : requestAnimationFrame(tick);
+    }
+    function tick() {
+      pending = 0;
+      if (video.paused || !isActive(key)) return;
+      try {
+        draws[key]();
+      } finally {
+        schedule();
+      }
+    }
+    video.addEventListener("playing", schedule);
+    video.addEventListener("pause", () => {
+      if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(pending);
+      else cancelAnimationFrame(pending);
+      pending = 0;
+    });
   }
   const replay = q(".tv-replay");
   replay.muted = true;
@@ -410,13 +481,7 @@
     q(".run path").setAttribute("d", state.paused ? "M4 2L14 8L4 14Z" : "M3.5 2.4h3v11.2h-3zm6 0h3v11.2h-3z");
 
     if (state.paused) drawRig();
-    for (const k of ["motion", "rig", "drag"]) {
-      if (!clips[k].hasAttribute("src")) continue;
-      const active = isActive(k);
-      if (active) {
-        if (clips[k].paused) clips[k].play().catch(() => {});
-      } else clips[k].pause();
-    }
+    syncClips();
   }
   if (window.IntersectionObserver) {
     const near = new IntersectionObserver(
@@ -427,7 +492,7 @@
           loadClip(entry.target.dataset.video);
         }
       },
-      { rootMargin: "480px 0px" },
+      { rootMargin: native ? "120px 0px" : "480px 0px" },
     );
     for (const [key, selector] of Object.entries({ motion: ".compare", rig: ".foxview", drag: ".montage" })) {
       const demo = q(selector);
@@ -450,7 +515,10 @@
       loadClip(k);
     }
   document.addEventListener("visibilitychange", syncVideo);
-  new ResizeObserver(drawRig).observe(q(".foxview"));
+  window.addEventListener("focus", syncVideo);
+  document.addEventListener("touchend", syncClips, { passive: true });
+  document.addEventListener("click", syncClips);
+  if (!native) new ResizeObserver(drawRig).observe(q(".foxview"));
   const dialogue = [
     "Hello, I am Amadeus.",
     "I’m an AI based on|Kurisu Makise’s memories.",
@@ -559,48 +627,16 @@
     if (!state.paused) state.held = false;
     syncVideo();
   };
-  function bindWipe(selector, key, draw) {
-    const canvas = q(selector + " canvas"),
-      input = q(selector + " .wipe");
-    function update(value) {
-      if (value === state[key]) return;
-      state[key] = value;
-      cut(selector, value);
-      draw();
-    }
-    // Keep the native range for keyboard users and desktop pointers. On touch
-    // screens the canvas receives the pointer and the browser owns vertical pans.
-    input.oninput = () => update(input.valueAsNumber);
-    let start;
-    canvas.onpointerdown = (e) => {
-      if (!e.isPrimary || e.button !== 0) return;
-      start = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
-      canvas.setPointerCapture(e.pointerId);
-    };
-    function slide(e) {
-      if (e.pointerId !== start?.id) return;
-      if (!start.dragging) {
-        const dx = Math.abs(e.clientX - start.x),
-          dy = Math.abs(e.clientY - start.y);
-        if (Math.max(dx, dy) < 6) {
-          if (e.type !== "pointerup") return;
-        } else if (dy >= dx) {
-          start = null;
-          return;
-        }
-        start.dragging = true;
-      }
-      const rect = canvas.getBoundingClientRect();
-      const percent = Math.round(((e.clientX - rect.left) / rect.width) * 100);
-      update(Math.max(0, Math.min(100, percent)));
-    }
-    canvas.onpointermove = canvas.onpointerup = slide;
-    canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
-      if (start?.id === e.pointerId) start = null;
-    };
-  }
-  bindWipe(".compare", "sam", drawMotion);
-  bindWipe(".foxview", "wipe", drawRig);
+  q(".compare .wipe").oninput = (e) => {
+    state.sam = e.target.valueAsNumber;
+    cut(".compare", state.sam);
+    drawMotion();
+  };
+  q(".foxview .wipe").oninput = (e) => {
+    state.wipe = e.target.valueAsNumber;
+    cut(".foxview", state.wipe);
+    drawRig();
+  };
   function route(page, inPlace = false) {
     // A shorter panel would otherwise pull the tab bar down on tall screens.
     const paper = q(".paper");
@@ -660,7 +696,11 @@
   route(linkedPage() || state.route);
   // Restore deep links after the browser has applied the new panel height on reload.
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted || !linkedPage()) return;
+    if (event.persisted) {
+      syncVideo();
+      return;
+    }
+    if (!linkedPage()) return;
     requestAnimationFrame(() => {
       if (linkedPage()) q(".chapters").scrollIntoView({ block: "start" });
     });

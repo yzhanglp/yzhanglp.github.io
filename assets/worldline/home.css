@@ -900,16 +900,46 @@ a svg {
   width: 1px;
   height: 38px;
 }
-/* A native range covering the whole image can claim a swipe before it scrolls. */
-@media (any-pointer: coarse) {
-  #yuhao-worldlines .wipe {
-    pointer-events: none;
-  }
-  #yuhao-worldlines :is(.pair, .ensemble) {
-    touch-action: pan-y pinch-zoom;
-    user-select: none;
-    cursor: ew-resize;
-  }
+/* Keep the whole picture available for native scrolling on touch screens. */
+#yuhao-worldlines.native-previews .demo video {
+  pointer-events: none;
+  mix-blend-mode: normal;
+}
+#yuhao-worldlines.native-previews :is(.compare, .foxview) {
+  margin-bottom: 44px;
+  overflow: visible;
+}
+#yuhao-worldlines.native-previews :is(.compare, .foxview) video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+#yuhao-worldlines.native-previews :is(.pair, .ensemble) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  clip-path: inset(0 0 0 var(--split));
+}
+#yuhao-worldlines.native-previews :is(.compare, .foxview)::before {
+  content: "";
+  position: absolute;
+  inset: calc(100% + 21px) 12px auto;
+  height: 2px;
+  background: #e7d9c9;
+}
+#yuhao-worldlines.native-previews .cut span {
+  bottom: -34px;
+  width: 24px;
+  height: 24px;
+}
+#yuhao-worldlines.native-previews .wipe {
+  inset: 100% 0 auto;
+  height: 44px;
 }
 #yuhao-worldlines :is(.foxview, .compare):has(:focus-visible) {
   outline: 2px solid #228276;
